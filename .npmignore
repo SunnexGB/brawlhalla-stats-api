@@ -1,0 +1,6 @@
+.git/
+.gitignore
+node_modules/
+configuration/.env
+*.log
+.DS_Store

@@ -1,4 +1,4 @@
-## Non official Brawlhalla API library
+# Non official Brawlhalla API library
 
 JS library for interacting with Brawlhalla API, providing easy access to player data and more.
 Based on https://stats.brawlhalla.fr/ and https://api.brawlhalla.fr/ for api interoperability.
@@ -9,8 +9,8 @@ Based on https://stats.brawlhalla.fr/ and https://api.brawlhalla.fr/ for api int
 - [Getting Started](#getting-started)
 - [Features](#features)
 - [Usage Examples](#usage-examples)
-- [Player Information](#player)
-- [Clan Information](#clan)
+- [Player Information](#player-information)
+- [Clan Information](#clan-information)
 - [Leaderboards](#leaderboards)
 - [dashboard-statistics](#dashboard-statistics)
 - [API Reference](#api-reference)
@@ -40,7 +40,7 @@ const { main_info, search_player, data1v1 } = require("brawlhalla-stats-api");
 
 ## Features
 
-- **Player infoormation**: Will help you find main information about player such as: statistics on character, ranked stats (1vs1 and 2vs2) and other necessary data.
+- **Player information**: Will help you find main information about player such as: statistics on character, ranked stats (1vs1 and 2vs2) and other necessary data.
 - **finding best players on a character**: Looking for the best player on a given character
 - **Clan Information**: Search for clans and get clan member details
 - **Leaderboards**: Access 1v1 and 2v2 leaderboards with filtering options
@@ -55,109 +55,51 @@ const { main_info, search_player, data1v1 } = require("brawlhalla-stats-api");
 ```javascript
 const { main_info, legends_info, duoranked } = require("brawlhalla-stats-api");
 
-main_info("playerId")
-  .then((data) => {
-    console.log("Player Info:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const data = await main_info("playerId");
+console.log("Player Info:", data);
 
-legends_info("playerId")
-  .then((data) => {
-    console.log("Legends Info:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const legends = await legends_info("playerId");
+console.log("Legends Info:", legends);
 ```
 
 ```javascript
-const { search_player } = require("brawlhalla-stats-api");
+const { search_player, SteamId, steambhdata } = require("brawlhalla-stats-api");
 
-search_player("nickname", ["all"], ["all"])
-  .then((data) => {
-    console.log("Search Results:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const results = await search_player("nickname", ["all"], ["all"]);
+console.log("Search Results:", results);
 
-const { Sreamidm } = require("brawlhalla-stats-api");
+const steamId = await SteamId("vanityUrl");
+console.log("steam id:", steamId);
 
-Sreamidm("vanityUrl")
-  .then((steamId) => {
-    console.log("stean id:", steamId);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
-
-const { steambhdata } = require("brawlhalla-stats-api");
-
-steambhdata("steamId")
-  .then((data) => {
-    console.log("brawlhalla player daata:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const bhData = await steambhdata("steamId");
+console.log("brawlhalla player data:", bhData);
 ```
 
 ### Clan
 
 ```javascript
-const { search_clan, clan } = require("brawlhalla-stats-api");
+const { search_clan, clan_list } = require("brawlhalla-stats-api");
 
-search_clan("clanName")
-  .then((data) => {
-    console.log("Clan Search Results:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const clans = await search_clan("clanName");
+console.log("Clan Search Results:", clans);
 
-clan("playerId")
-  .then((data) => {
-    console.log("Player Clan Info:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const clanInfo = await clan_list("clanid");
+console.log("Clan Info:", clanInfo);
 ```
 
 ### Leaderboards
 
 ```javascript
-const { data1v1, data2v2 } = require("brawlhalla-stats-api");
+const { data1v1, data2v2, topcharacter } = require("brawlhalla-stats-api");
 
-data1v1(["all"], ["all"], 1)
-  .then((data) => {
-    console.log("1v1 Leaderboard:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const l1v1 = await data1v1(["all"], ["all"], 1);
+console.log("1v1 Leaderboard:", l1v1);
 
-data2v2(["all"], ["all"], 1)
-  .then((data) => {
-    console.log("2v2 Leaderboard:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
-```
+const l2v2 = await data2v2(["all"], ["all"], 1);
+console.log("2v2 Leaderboard:", l2v2);
 
-```javascript
-const { topcharacter } = require("brawlhalla-stats-api");
-
-topcharacter("characterName")
-  .then((data) => {
-    console.log("Best Players for Character:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const best = await topcharacter("characterName");
+console.log("Best Players for Character:", best);
 ```
 
 ### dashboard-statistics
@@ -165,32 +107,14 @@ topcharacter("characterName")
 ```javascript
 const { dashboard } = require("brawlhalla-stats-api");
 
-dashboard
-  .char_winrate()
-  .then((data) => {
-    console.log("Character Win Rates:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const winrates = await dashboard.char_winrate();
+console.log("Character Win Rates:", winrates);
 
-dashboard
-  .playrate()
-  .then((data) => {
-    console.log("Character Play Rates:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const playrates = await dashboard.playrate();
+console.log("Character Play Rates:", playrates);
 
-dashboard
-  .variation_hero()
-  .then((data) => {
-    console.log("Weekly Win Rate Variations:", data);
-  })
-  .catch((error) => {
-    console.error("Error:", error);
-  });
+const rotation = await dashboard.rotation_hero();
+console.log("Weekly Win Rate Variations:", rotation);
 ```
 
 ## API Reference
@@ -199,16 +123,15 @@ For detailed information about all available features, parameters, and return va
 
 ## Error Handling
 
-All functions in the Brawlhalla API library use Promise-based error handling. Always include a `.catch()` block to handle potential errors:
+All functions in the Brawlhalla API library use Promise-based error handling. Always wrap calls in try/catch to handle potential errors:
 
 ```javascript
-main_info("playerId")
-  .then((data) => {
-    console.log(data);
-  })
-  .catch((error) => {
-    console.error("An error occurred:", error.message);
-  });
+try {
+  const data = await main_info("playerId");
+  console.log(data);
+} catch (error) {
+  console.error("An error occurred:", error.message);
+}
 ```
 
 **Common errors include:**
