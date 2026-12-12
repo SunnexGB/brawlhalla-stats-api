@@ -17,6 +17,7 @@
   ],
   "author": "sunnexgb",
   "license": "MIT",
+  "homepage": "https://github.com/SunnexGB/brawlhalla-stats-api#readme",
   "type": "commonjs",
   "engines": {
     "node": ">=20.12.0"
